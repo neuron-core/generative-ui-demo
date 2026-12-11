@@ -98,6 +98,10 @@ class BIAgent extends Agent
      */
     public function addFrontendTools(array $tools): static
     {
+        if (!$tools) {
+            return $this;
+        }
+        
         $backendToolNames = collect($this->getTools())
             ->flatMap(fn (mixed $tool): array => $tool instanceof ToolkitInterface ? $tool->tools() : [$tool])
             ->map(fn (mixed $tool): ?string => $tool->getName());
